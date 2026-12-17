@@ -1,0 +1,35 @@
+MARYEY · Pruebas de esta entrega
+
+Servicios probados en una instalación temporal aislada
+Node 24, PostgreSQL 16.16, NestJS, React, Chromium y Nginx.
+Se instalaron dependencias con npm ci y se compilaron frontend y backend.
+Se comprobó el arranque del backend compilado con solo las dependencias de producción.
+La migración y la carga inicial se ejecutaron dos veces en una base de ensayo.
+
+Comprobaciones con navegador
+• 30 referencias, 15 por página. Se agregaron dos prendas de páginas distintas.
+• Productos, inventario, pedidos y movimientos mostraron una segunda página.
+• Gráfico de 7 y 30 días y de 12 meses. Se compararon los totales con finanzas.
+• Se seleccionaron dos prendas de páginas diferentes en la misma operación.
+• Con 31 cotizaciones de prueba se filtraron 19 en dos páginas de 15 y 4.
+  Se combinaron fecha, cliente sin tildes y responsable. Se probaron Limpiar
+  filtros y la búsqueda sin coincidencias.
+• Se verificó la presentación en anchos de 1440 y 390 píxeles.
+• La documentación de Scalar abrió sin recursos externos. Se validaron las
+  42 operaciones del contrato, sus ejemplos, parámetros y permisos.
+• Se comprobó el envío SMTP con STARTTLS y autenticación en un servidor
+  local de ensayo. Se recibió un mensaje de texto y HTML, se siguió el enlace
+  y se inició sesión con la clave nueva. La prueba de integración rechazó
+  el segundo uso del enlace y la sesión anterior.
+• El asistente de correo ocultó la entrada y conservó las otras claves.
+
+Docker
+Se validó el modelo con Docker Compose v2.39.4 y con dos puertos de publicación.
+Se probó la configuración de Nginx cambiando únicamente el puerto, el directorio
+de archivos estáticos y el destino de la API para ejecutar los procesos locales.
+El entorno de ensayo no tiene acceso al motor Docker. El arranque de contenedores,
+los archivos de Windows y Kubernetes requieren comprobación en el equipo de destino.
+No se enviaron correos a cuentas externas. El remitente se configura en el equipo.
+
+Para repetir la prueba de API, sigue el apartado final del README y usa una BD
+desechable. Para comprobar Docker en Windows usa iniciar-docker.cmd.

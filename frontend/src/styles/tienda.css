@@ -1,0 +1,414 @@
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fuentes/sans.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fuentes/serif-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fuentes/serif-italic.woff2') format('woff2');
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  font-family: 'DM Sans', sans-serif;
+  --editorial: 'Instrument Serif', Georgia, serif;
+  --maryey-accent: #922849;
+  --maryey-accent-dark: #6a1732;
+  --muted: #756a6d;
+  --gold: #922849;
+  color: #2a2025;
+  background: #fffcf9;
+}
+.icono {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #c67389;
+  outline-offset: 3px;
+}
+button .icono {
+  margin-inline: 2px;
+}
+.tienda {
+  container-type: inline-size;
+}
+.tienda .navbar {
+  display: grid;
+  grid-template-columns: 1fr max-content 1fr;
+  grid-template-areas: 'links logo tools';
+  padding: 0 5%;
+  height: 82px;
+  background: #fffcf9;
+  gap: 20px;
+}
+.tienda .navbar nav {
+  grid-area: links;
+  justify-self: start;
+  width: auto;
+  display: flex;
+  gap: 26px;
+  flex-wrap: nowrap;
+}
+.tienda .navbar nav button {
+  white-space: nowrap;
+  position: relative;
+  padding: 10px 0;
+}
+.navbar nav button:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 2px;
+  height: 2px;
+  background: var(--maryey-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.24s;
+}
+.navbar nav button:hover:after,
+.navbar nav button[aria-current]:after {
+  transform: scaleX(1);
+}
+.tienda .brand {
+  grid-area: logo;
+  font-size: 29px;
+  letter-spacing: 0.19em;
+  font-weight: 850;
+}
+.tienda .nav-actions {
+  grid-area: tools;
+  justify-self: end;
+  gap: 20px;
+}
+.nav-actions .pill,
+.explorar {
+  border-radius: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.nav-actions .pill {
+  padding: 12px 16px;
+}
+.portada {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  background: #f6ebe5;
+  min-height: clamp(535px, 44cqw, 740px);
+  transition: background 0.5s;
+}
+.portada-1 {
+  background: #fcf2dc;
+}
+.portada-2 {
+  background: #e5edf4;
+}
+.copy-portada {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4.5cqw 4cqw 3cqw 7cqw;
+}
+.campana {
+  margin: auto 0;
+  animation: aparecer 0.6s ease-out both;
+}
+.sello {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--maryey-accent);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.sello:before {
+  content: '';
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+}
+.campana h1,
+.elegidas h2,
+.catalog h1,
+.cart-page h1,
+.login-inner h1,
+.login-art-caption h2,
+.compras h1 {
+  font-family: var(--editorial);
+  font-weight: 400;
+}
+.campana h1 {
+  font-size: clamp(76px, 8.8cqw, 158px);
+  line-height: 0.94;
+  letter-spacing: -0.038em;
+  margin: 2.2cqw 0 1.8cqw;
+}
+.campana em {
+  color: var(--maryey-accent);
+}
+.campana p {
+  font-size: clamp(15px, 1.14cqw, 19px);
+  line-height: 1.55;
+  max-width: 365px;
+  color: #5f4c50;
+}
+.campana .explorar {
+  margin-top: 28px;
+  padding: 16px 24px;
+  font-size: 14px;
+  gap: 24px;
+}
+.explorar .icono {
+  transition: transform 0.25s;
+}
+.explorar:hover .icono {
+  transform: translateX(5px);
+}
+.paginador {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #77656a;
+  margin-top: 32px;
+  font-variant-numeric: tabular-nums;
+}
+.paginador button {
+  border: 1px solid #4a283653;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 41px;
+  height: 41px;
+  color: #39262e;
+  transition: 0.2s;
+}
+.paginador button:hover {
+  background: #fff9;
+}
+.paginador b {
+  margin-left: 14px;
+  color: var(--maryey-accent);
+}
+.paginador span {
+  background: #49232e29;
+  width: 86px;
+  height: 2px;
+}
+.paginador i {
+  height: 100%;
+  display: block;
+  background: var(--maryey-accent);
+  transition: width 0.4s;
+}
+.foto-portada {
+  position: relative;
+  overflow: hidden;
+}
+.foto-portada img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  animation: enfoque 0.85s ease-out both;
+}
+.portada-2 .foto-portada img {
+  object-position: center 33%;
+}
+.elegidas {
+  padding-top: 65px;
+}
+.tienda .elegidas h2,
+.catalog h1,
+.compras h1 {
+  font-size: clamp(42px, 4.4cqw, 74px);
+  line-height: 1.1;
+}
+.elegidas .text-link {
+  padding: 10px 0;
+  border-bottom: 1px solid;
+}
+.tienda .product-info h3,
+.tienda .product-info strong {
+  font-weight: 650;
+}
+.product-card .outline:hover {
+  background: var(--maryey-accent);
+  color: white;
+}
+.tienda .footer {
+  background: #301c24;
+  color: #f2e4e7;
+}
+.tienda .footer strong {
+  color: white;
+}
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes enfoque {
+  from {
+    opacity: 0.45;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@container (max-width:970px) {
+  .tienda .navbar {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'logo tools' 'links links';
+    height: auto;
+    gap: 9px;
+    padding: 16px 5% 9px;
+  }
+  .tienda .navbar nav {
+    order: initial;
+  }
+  .tienda .brand {
+    justify-self: start;
+    font-size: 23px;
+  }
+  .tienda .nav-actions {
+    gap: 12px;
+  }
+  .tienda .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .portada {
+    grid-template-columns: 48% 52%;
+  }
+  .copy-portada {
+    padding: 36px 5cqw;
+  }
+}
+@container (max-width:660px) {
+  .tienda .navbar {
+    padding: 15px 4% 7px;
+    gap: 6px;
+  }
+  .tienda .brand {
+    font-size: 19px;
+    letter-spacing: 0.11em;
+  }
+  .tienda .nav-actions {
+    gap: 9px;
+  }
+  .tienda .nav-actions .pill {
+    padding: 10px;
+    font-size: 11px;
+    gap: 3px;
+  }
+  .tienda .nav-actions .pill .icono:first-child {
+    display: none;
+  }
+  .tienda .cart-nav {
+    gap: 3px;
+    font-size: 11px;
+  }
+  .tienda .navbar nav {
+    gap: 19px;
+  }
+  .portada {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .foto-portada {
+    height: 69cqw;
+  }
+  .copy-portada {
+    padding: 27px 6% 24px;
+    position: relative;
+  }
+  .campana h1 {
+    font-size: clamp(57px, 14cqw, 82px);
+    margin: 16px 0;
+  }
+  .campana p {
+    font-size: 14px;
+  }
+  .campana .explorar {
+    margin-top: 19px;
+    padding: 14px 19px;
+    gap: 12px;
+  }
+  .paginador {
+    position: absolute;
+    top: 22px;
+    right: 5%;
+    margin: 0;
+    gap: 6px;
+    font-size: 0;
+  }
+  .paginador span,
+  .paginador b {
+    display: none;
+  }
+  .paginador button {
+    height: 32px;
+    width: 32px;
+  }
+  .sello {
+    font-size: 10px;
+    gap: 8px;
+  }
+  .tienda .section-top {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+  }
+  .tienda .products-grid {
+    grid-template-columns: 1fr;
+  }
+  .elegidas {
+    padding-top: 45px;
+  }
+}
+@container (max-width:365px) {
+  .tienda .nav-actions .pill .icono {
+    display: none;
+  }
+  .tienda .brand {
+    font-size: 16px;
+  }
+  .tienda .navbar nav {
+    gap: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+}
+.product-card > .outline {
+  margin-top: auto;
+}

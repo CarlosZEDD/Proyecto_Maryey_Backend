@@ -1,0 +1,12 @@
+**/node_modules
+**/.env*
+.env*
+**/dist
+**/.git
+**/tests
+**/*.tsbuildinfo
+**/*.log
+**/*.pem
+*.zip
+evidencias
+k8s

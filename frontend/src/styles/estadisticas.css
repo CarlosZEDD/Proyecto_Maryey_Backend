@@ -1,0 +1,251 @@
+.paginas,
+.paginas > div,
+.paginas > div > span,
+.paginas button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.paginas {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding-top: 15px;
+  border-top: 1px solid #eee4e7;
+  color: #65525b;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.paginas button {
+  height: 34px;
+  min-width: 34px;
+  padding: 0 6px;
+  border-radius: 10px;
+  border: 1px solid #e6dce0;
+  background: #fff;
+  color: #691838;
+  font-weight: 650;
+}
+.paginas button:disabled {
+  opacity: 0.35;
+}
+.paginas button:not(:disabled):hover {
+  background: #f7e7ef;
+}
+.paginas button[aria-current='page'],
+.paginas button[aria-current='page']:hover {
+  background: #812142;
+  color: white;
+  border-color: #812142;
+}
+.table-scroll,
+.selector,
+.products-grid,
+.gestion {
+  scroll-margin-top: 95px;
+}
+.filtros-cotizacion {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.68fr) repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 10px 0 16px;
+}
+.filtros-cotizacion label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+}
+.filtros-cotizacion input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #ded6d9;
+  background: white;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.cotizaciones .muted {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.boton-scalar {
+  margin-left: auto;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.admin-top {
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.admin-main .tendencia {
+  margin: 0 0 22px;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+}
+.tendencia .panel-head {
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.tendencia .panel-head p {
+  margin-top: 4px;
+  font-size: 13px;
+}
+.serie-cifras,
+.leyenda-ventas,
+.leyenda-ventas span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.serie-cifras {
+  gap: 12px 32px;
+  margin: 15px 0 22px;
+}
+.serie-cifras strong {
+  display: block;
+  font-size: clamp(17px, 1.6vw, 23px);
+  letter-spacing: -0.045em;
+}
+.serie-cifras div:first-child strong {
+  color: #812142;
+}
+.grafico-ventas {
+  display: flex;
+  height: 167px;
+  gap: 12px;
+  margin: 8px 12px 40px 0;
+}
+.eje-bs {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  margin: -8px 0;
+  color: #76646c;
+  font-size: 11px;
+}
+.barras-ventas {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  background: linear-gradient(to bottom, #e9e3e6 1px, transparent 1px) 0 0/100% 50%;
+  border-bottom: 1px solid #dbcfd4;
+}
+.barras-ventas button {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: column;
+  position: relative;
+  height: 100%;
+  border-radius: 8px 8px 0 0;
+}
+.barras-ventas button[aria-pressed='true'] {
+  background: #8421410b;
+}
+.barras-ventas button:hover {
+  background: #84214113;
+}
+.tramo {
+  width: min(68%, 44px);
+  display: block;
+}
+.tramo:first-child,
+.tramo.extremo {
+  border-radius: 6px 6px 0 0;
+}
+.tienda-web {
+  background: #852648;
+}
+.mostrador {
+  background: #df9d59;
+}
+.rotulo {
+  position: absolute;
+  top: calc(100% + 8px);
+  font-size: 11px;
+  white-space: nowrap;
+  color: #725f68;
+}
+.leyenda-ventas {
+  gap: 8px 22px;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: #f9f5f6;
+  font-size: 13px;
+}
+.leyenda-ventas span {
+  gap: 7px;
+}
+.leyenda-ventas strong:last-child {
+  margin-left: auto;
+}
+.leyenda-ventas i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+@media (max-width: 800px) {
+  .filtros-cotizacion {
+    grid-template-columns: 1fr;
+  }
+  .admin-top .boton-scalar {
+    margin: 0;
+    order: 3;
+  }
+  .paginas {
+    justify-content: center;
+  }
+  .leyenda-ventas strong:last-child {
+    margin: 0;
+  }
+  .grafico-ventas {
+    height: 145px;
+    margin-right: 10px;
+    gap: 5px;
+  }
+  .leyenda-ventas {
+    gap: 8px 14px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 540px) {
+  .rotulo {
+    font-size: 9px;
+  }
+  .serie-cifras {
+    gap: 10px 18px;
+  }
+  .serie-cifras small {
+    font-size: 11px;
+  }
+  .tendencia .periodos button {
+    font-size: 11px;
+    padding: 7px 9px;
+  }
+  .paginas > div,
+  .paginas > div > span {
+    gap: 3px;
+  }
+  .paginas button {
+    min-width: 28px;
+    height: 32px;
+    font-size: 12px;
+  }
+  .barras-ventas:has(button:nth-child(12)) .rotulo.impar {
+    visibility: hidden;
+  }
+  .barras-ventas:has(button:nth-child(30)) .rotulo.impar {
+    visibility: visible;
+  }
+  .grafico-ventas {
+    margin-right: 15px;
+  }
+}

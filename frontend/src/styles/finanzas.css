@@ -1,0 +1,300 @@
+.titulo-fin {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 0 0 13px;
+}
+.titulo-fin h2,
+.gestion h2,
+.gestion h3 {
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+.titulo-fin .gestionar {
+  margin-left: auto;
+}
+.periodos {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  gap: 2px;
+  background: #ebe6e6;
+  border-radius: 12px;
+}
+.periodos button {
+  color: #65565e;
+  padding: 7px 12px;
+  font-size: 12px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+.periodos button[aria-pressed='true'] {
+  background: #fff;
+  color: #832340;
+  box-shadow: 0 1px 4px #51324418;
+}
+.indicadores .kpi {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  justify-content: flex-start;
+}
+.indicadores .kpi div {
+  padding-bottom: 16px;
+  line-height: 1.2;
+}
+.indicadores .kpi strong {
+  margin: auto 0 6px;
+  font-size: clamp(21px, 1.85vw, 32px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+.indicadores .kpi small,
+.titulo-fin small {
+  font-size: 12px;
+  color: #71636a;
+  line-height: 1.4;
+}
+.indicadores .kpi svg {
+  flex-shrink: 0;
+}
+.indicadores .principal {
+  background: #812142;
+  border-color: #812142;
+  color: white;
+}
+.indicadores .principal small,
+.indicadores .principal svg {
+  color: #ffdae5;
+}
+.indicadores .positivo {
+  background: #e8f4ee;
+  border-color: #d4e6dd;
+}
+.indicadores .positivo svg,
+.indicadores .positivo strong {
+  color: #196143;
+}
+.indicadores .positivo small {
+  color: #3b6451;
+}
+.indicadores .negativo {
+  background: #fceeea;
+  border-color: #eccfc9;
+}
+.indicadores .negativo strong {
+  color: #a92f1d;
+}
+.indicadores.operacion .kpi {
+  padding-block: 16px;
+}
+.indicadores.operacion .kpi div {
+  padding-bottom: 11px;
+}
+.indicadores.operacion .kpi strong {
+  font-size: clamp(20px, 1.6vw, 25px);
+}
+.titulo-fin.operativo {
+  margin-top: 27px;
+  align-items: baseline;
+}
+.total-equipo,
+.aviso-fin,
+.confirmacion {
+  border-radius: 12px;
+  background: #f3e8eb;
+  color: #68203c;
+  padding: 12px 15px;
+  font-size: 13px;
+  margin: 0 0 16px;
+}
+.aviso-fin,
+.total-equipo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.aviso-fin {
+  background: #fff1db;
+  color: #71400e;
+}
+.gestion {
+  padding: 32px;
+  overflow-wrap: anywhere;
+}
+.admin-main .gestion h2 {
+  font-size: 26px;
+  margin: 9px 22px 8px 0;
+}
+.gestion h3 {
+  font-size: 17px;
+  margin: 24px 0 12px;
+}
+.gestion p {
+  font-size: 14px;
+  color: #6c6165;
+  margin: 12px 0 17px;
+  line-height: 1.5;
+}
+.gestion p.error {
+  color: #9b202a;
+}
+.gestion .pestanas {
+  margin-bottom: 14px;
+}
+.gestion .pestanas button {
+  font-size: 12px;
+  padding: 8px 12px;
+}
+.gestion input {
+  border: 1px solid #e2d9dc;
+  border-radius: 9px;
+  padding: 10px 12px;
+  background: white;
+  font-size: 14px;
+  color: inherit;
+  max-width: 100%;
+  min-width: 0;
+}
+.gestion input:focus {
+  outline: 2px solid var(--maryey-accent);
+  outline-offset: 1px;
+}
+.gestion label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: #62535b;
+  min-width: 0;
+}
+.gasto-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  background: #faf6f5;
+  border-radius: 16px;
+  padding: 17px;
+}
+.gasto-form label:first-child {
+  grid-column: 1/-1;
+}
+.gasto-form .pill {
+  justify-self: start;
+  grid-column: 1/-1;
+}
+.fila-fin {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid #eee7e8;
+  padding: 13px 0;
+  font-size: 14px;
+}
+.fila-fin div {
+  flex: 1;
+  min-width: 0;
+}
+.fila-fin small {
+  display: block;
+  color: #70636b;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.fila-fin label {
+  width: 122px;
+}
+.fila-fin .accion {
+  padding: 10px 14px;
+}
+.fila-fin label + .accion {
+  align-self: flex-end;
+}
+.desglose > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 0;
+  font-size: 14px;
+  border-bottom: 1px solid #eee7e8;
+}
+.desglose dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+.desglose > div:last-child {
+  padding: 14px;
+  background: #f7eff2;
+  color: #77213f;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  font-size: 17px;
+  margin-top: 9px;
+}
+@media (max-width: 700px) {
+  .titulo-fin {
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .titulo-fin.operativo {
+    gap: 4px;
+  }
+  .titulo-fin .gestionar {
+    margin-left: 0;
+    padding: 9px 12px;
+  }
+  .periodos {
+    gap: 0;
+  }
+  .periodos button {
+    padding: 7px 9px;
+  }
+  .indicadores .kpi strong,
+  .indicadores.operacion .kpi strong {
+    font-size: clamp(17px, 4.8vw, 23px);
+  }
+  .indicadores .kpi div {
+    padding-bottom: 12px;
+    font-size: 12px;
+  }
+  .indicadores .kpi small {
+    font-size: 11px;
+  }
+  .gestion {
+    padding: 25px 17px;
+  }
+  .gestion .pestanas button {
+    padding: 8px;
+  }
+  .gestion .pestanas {
+    gap: 4px;
+  }
+  .fila-fin {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .fila-fin div {
+    flex-basis: 100%;
+  }
+  .fila-fin label {
+    flex: 1;
+  }
+  .gasto-form {
+    padding: 12px;
+    grid-template-columns: 1fr;
+  }
+  .gasto-form input {
+    width: 100%;
+  }
+}
+@media (max-width: 355px) {
+  .indicadores {
+    grid-template-columns: 1fr;
+  }
+}

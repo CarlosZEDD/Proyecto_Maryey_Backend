@@ -1,0 +1,55 @@
+MARYEY · Actualización de Finanzas
+==================================
+
+Extrae la carpeta MARYEY completa antes de ejecutar los archivos. Elige un solo modo de arranque.
+
+¿Ya tienes tus datos en pgAdmin en el puerto 5433?
+-------------------------------------------------
+Conserva una copia de seguridad de la base, tu proyecto anterior y las fotos.
+Usa el modo local para ver esa misma información. Docker crea su propia base.
+Copia tu backend/.env anterior y las fotos de backend/uploads a la nueva carpeta.
+Sigue la sección «Actualizar» de README.md. No repitas el seed ni cargues datos
+ficticios en la base que usas para trabajar.
+
+Primera ejecución con Docker Desktop en Windows
+----------------------------------------------
+1. Abre Docker Desktop y espera a que el motor de contenedores Linux esté activo.
+2. Haz doble clic en iniciar-docker.cmd dentro de la carpeta MARYEY descomprimida.
+   La primera vez requiere Internet para descargar las imágenes y las dependencias.
+   Si ya usabas Docker, conserva tu .env de la raíz y el nombre del proyecto Compose.
+3. Entra en http://localhost:8080 y pulsa Mi cuenta.
+   Cuenta de demostración privada   admin@maryey.com
+   Contraseña de demostración       Admin123!
+   Completa el CAPTCHA de la pantalla.
+4. Opcional, solo en una base de demostración. Ejecuta cargar-ejemplo.cmd y confirma.
+   Recarga la página. Tendrás suficientes prendas y operaciones para probar el gráfico
+   y pasar a la página siguiente. Al arrancar sin este paso hay seis prendas.
+5. Usa comprobar-docker.cmd desde una terminal para verificar la tienda, API y Scalar.
+   Ejecuta detener-docker.cmd para detener los servicios conservando los volúmenes.
+
+Correo de recuperación
+----------------------
+1. Prepara el correo remitente en Google. Activa la verificación en dos pasos y crea
+   una contraseña de aplicación en https://myaccount.google.com/apppasswords.
+   Si tu cuenta no ofrece esa opción consulta SMTP y Brevo en README.md.
+2. Con el proyecto iniciado, ejecuta configurar-gmail.cmd. Elige Docker (1) o local (2).
+   Escribe el remitente y su contraseña de aplicación. La entrada se mantiene oculta.
+   Las credenciales se guardan en el archivo .env del modo elegido. Mantenlo privado.
+3. En modo local reinicia NestJS. En Docker el asistente aplica la configuración.
+4. Registra un cliente con un correo al que tengas acceso. Las cuentas de ejemplo
+   no sirven para comprobar la entrega en tu bandeja personal.
+5. Abre Mi cuenta → Olvidé mi contraseña, completa el CAPTCHA y revisa el correo.
+   El enlace se usa una sola vez y vence en 15 minutos. Con localhost, abre el enlace
+   en el mismo equipo donde ejecutas MARYEY.
+
+Para la exposición
+------------------
+• Resumen general → Ventas por canal. Selecciona 7 días, 30 días o 12 meses.
+  Pulsa una barra para comparar importes. La vista inicial resalta el mayor total.
+• Colección, Productos e Inventario. Con más de 15 resultados aparecen los controles.
+• Cotizaciones → Cotizaciones registradas. Combina fecha, cliente y quien atendió.
+• Pulsa API Scalar en el panel de administrador.
+  Docker   http://localhost:8080/docs
+  Local    http://localhost:3000/docs
+
+Revisa README.md para los comandos, la configuración manual y los errores frecuentes.

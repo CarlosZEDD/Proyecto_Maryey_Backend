@@ -1,0 +1,56 @@
+MARYEY | Resumen financiero
+
+Pruebas con PostgreSQL local en una base aislada
+- Migración repetida desde el esquema anterior con tres usuarios, seis prendas,
+  un pedido y una cotización. Se mantuvieron los importes y los costos sin registrar.
+- Exclusión de pedidos pendientes y cancelados. Venta directa con varias prendas.
+- Validación de costos históricos, cambios de costo en existencias y permisos.
+- Gasto registrado, gasto anulado, resultado negativo y filtro de fechas.
+- Compilación de frontend y backend. Flujo de administración en escritorio y móvil.
+
+Caso de demostración
+Dos vestidos a Bs 245 y una falda a Bs 180 suman Bs 670.
+El costo de los vestidos fue Bs 140 cada uno y el de la falda Bs 92.
+El costo de ventas fue Bs 372, la utilidad bruta Bs 298 y el margen 44,48 %.
+Después de registrar Bs 38 por entrega, la ganancia fue Bs 260.
+El cambio del costo actual de la falda a Bs 108 conservó el importe histórico.
+Al anular el gasto la ganancia volvió a Bs 298.
+
+Las capturas y la verificación siguiente corresponden a la versión que precedió
+a esta ampliación del panel. La guía actual está en el README.
+
+MARYEY | Pruebas locales de la actualización
+
+Entorno
+Node.js 24, PostgreSQL temporal aislado, React con Vite, API NestJS y Chromium.
+Se usaron datos de demostración. Las capturas no representan la base del usuario.
+
+Compilación y actualización
+OK  Compilación de la API y del frontend.
+OK  Base nueva con migración repetida y carga de datos de ejemplo.
+OK  Base con los esquemas 01 y 02 y datos existentes. Tras dos ejecuciones de migrate
+    se conservaron tres cuentas, seis prendas, un pedido de Bs 245 y una cotización.
+    El pedido siguió en el canal TIENDA. Ambos documentos conservaron su detalle.
+
+Pruebas de integración de la API
+OK  Registro, hash bcrypt, CAPTCHA de un solo uso, bloqueo y desbloqueo.
+OK  Restricciones por rol, alta, eliminación lógica e imágenes.
+OK  Venta directa por empleado, control de stock, salida rechazada por saldo insuficiente.
+OK  Cotización con varias prendas, movimientos, reporte de ventas y PDF de prendas.
+OK  Pedidos, PDF individual, accesos, cierre de sesión y recuperación de un solo uso.
+OK  Respuesta HTTP de Scalar y OpenAPI.
+
+Pruebas en el navegador
+OK  Inicio y carrusel. Compra de dos referencias y tres unidades sin cerrar el carrito.
+OK  Mis pedidos con dos imágenes. Vista de producto y descarga por categoría.
+OK  Alta, desactivación, reactivación y eliminación de una cuenta.
+OK  Cotización de dos referencias con tres unidades y reapertura desde el historial.
+OK  Venta directa por administrador, registro de entrada y salida por traslado.
+OK  Historial filtrado y vista previa. Resumen actualizado con un pedido y una venta.
+OK  Capturas de escritorio a 1440 px y de móvil a 390 px sin desbordamiento del documento.
+OK  El PDF de Vestidos contiene dos referencias y 24 unidades en esta prueba.
+
+Alcance
+Las comprobaciones se hicieron localmente. No se desplegó esta actualización con Docker o
+Kubernetes ni se envió un correo real. El envío del enlace se simuló en la prueba de la API.
+El README explica cómo repetir las pruebas de integración con una base separada.

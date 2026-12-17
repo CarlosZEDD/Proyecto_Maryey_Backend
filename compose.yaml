@@ -1,0 +1,71 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: maryey
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Ejecuta el configurador de MARYEY}
+    volumes:
+      - datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "maryey"]
+      interval: 4s
+      timeout: 4s
+      retries: 25
+      start_period: 10s
+    restart: unless-stopped
+  api:
+    image: maryey-api:1
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: maryey
+      PGUSER: postgres
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Ejecuta el configurador de MARYEY}
+      JWT_SECRET: ${JWT_SECRET:?Ejecuta el configurador de MARYEY}
+      NODE_ENV: production
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:${WEB_PORT:-8080}}
+      TRUST_PROXY: "1"
+      RECOVERY_MODE: ${RECOVERY_MODE:-smtp}
+      MAIL_FROM: ${MAIL_FROM:-}
+      SMTP_HOST: ${SMTP_HOST:-smtp.gmail.com}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      BREVO_API_KEY: ${BREVO_API_KEY:-}
+      SEED_DEMO: "${SEED_DEMO:-true}"
+    volumes:
+      - fotos:/app/backend/uploads
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/productos').then(r=>process.exit(r.ok?0:1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 25
+      start_period: 10s
+    restart: unless-stopped
+  web:
+    image: maryey-web:1
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+        restart: true
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1/ && wget -qO /dev/null http://127.0.0.1/openapi.json"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+    restart: unless-stopped
+volumes:
+  datos:
+  fotos:

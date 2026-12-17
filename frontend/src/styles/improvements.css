@@ -1,0 +1,448 @@
+/* ================================================================
+   PALETA MARYEY: cambia estos colores para personalizar la tienda.
+   Puedes probar coral #ef6a59, morado #7556e8 o verde #168b74.
+   ================================================================ */
+:root {
+  --maryey-accent: #d34f6b;
+  --maryey-accent-dark: #a72c49;
+  --maryey-ink: #211a28;
+  --maryey-paper: #fff9f8;
+  --maryey-soft: #ffe8ed;
+}
+.gold {
+  color: var(--maryey-accent) !important;
+}
+.pill {
+  background: var(--maryey-accent) !important;
+  color: white !important;
+}
+.pill:hover {
+  background: var(--maryey-accent-dark) !important;
+}
+.brand span,
+.sidebar-logo span {
+  color: var(--maryey-accent) !important;
+}
+.navbar {
+  backdrop-filter: blur(14px);
+}
+.cart-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cart-nav b {
+  background: var(--maryey-accent);
+  color: white;
+  border-radius: 50%;
+  min-width: 22px;
+  height: 22px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 12px;
+}
+.cart-drawer {
+  position: fixed;
+  z-index: 1001;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 100vw);
+  background: white;
+  box-shadow: -20px 0 70px #0002;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(105%);
+  transition: transform 0.3s ease;
+}
+.cart-drawer.open {
+  transform: translateX(0);
+}
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 26px;
+  border-bottom: 1px solid #eee;
+}
+.drawer-head h2 {
+  margin: 5px 0 0;
+  font-size: 25px;
+}
+.drawer-head small {
+  letter-spacing: 2px;
+  color: var(--maryey-accent);
+}
+.drawer-head button {
+  border: 0;
+  background: #f6f2f2;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+}
+.drawer-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px;
+}
+.drawer-product {
+  display: flex;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid #eee;
+}
+.drawer-product img {
+  width: 95px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.drawer-product div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.drawer-product small {
+  color: #777;
+}
+.drawer-product p {
+  margin: 0;
+  font-weight: 700;
+}
+.drawer-product button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--maryey-accent);
+  text-align: left;
+  cursor: pointer;
+}
+.drawer-footer {
+  padding: 24px;
+  border-top: 1px solid #eee;
+}
+.drawer-footer div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 21px;
+}
+.drawer-footer p {
+  font-size: 12px;
+  color: #888;
+  margin: 12px 0 20px;
+}
+.drawer-footer button {
+  margin-top: 10px;
+}
+.login-art img {
+  filter: saturate(1.1);
+}
+.login-art-caption h2 {
+  font-size: clamp(42px, 5vw, 78px);
+}
+.login-inner {
+  max-width: 450px;
+}
+.login-inner h1 {
+  font-size: clamp(34px, 3vw, 52px);
+}
+.password-field {
+  display: flex;
+  position: relative;
+  align-items: center;
+}
+.password-field input {
+  width: 100%;
+  padding-right: 80px;
+}
+.password-field button {
+  position: absolute;
+  right: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--maryey-accent);
+  cursor: pointer;
+}
+.login-toggle {
+  text-align: center;
+  margin-top: 22px;
+}
+.login-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--maryey-accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+.simple-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px;
+  margin: 22px 0;
+  padding: 20px;
+  background: #faf7f8;
+  border-radius: 14px;
+}
+.simple-form label,
+.report-tools label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 160px;
+  flex: 1;
+  font-size: 13px;
+}
+.simple-form input,
+.simple-form select,
+.report-tools input,
+.report-tools select {
+  padding: 12px;
+  border: 1px solid #e7dce0;
+  border-radius: 9px;
+  background: white;
+}
+.report-tools {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: end;
+  margin: 18px 0;
+}
+.admin-message {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 14px;
+  border-radius: 10px;
+  background: #fff0f3;
+  border: 1px solid #f3c7d0;
+  color: #8d2142;
+  cursor: pointer;
+}
+.image-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1px dashed #c99;
+  border-radius: 12px;
+}
+.image-upload img {
+  max-width: 120px;
+  max-height: 130px;
+  object-fit: cover;
+}
+@media (max-width: 720px) {
+  .navbar nav {
+    display: none;
+  }
+  .drawer-head {
+    padding: 18px;
+  }
+}
+
+/* Bolsa fija con espacio reservado. El catálogo mantiene su propio flujo. */
+.con-bolsa {
+  --ancho: clamp(325px, 28vw, 395px);
+  margin-right: var(--ancho);
+}
+.con-bolsa .cart-drawer {
+  width: var(--ancho);
+  box-shadow: -6px 0 24px #2913220b;
+  border-left: 1px solid #eee2e4;
+}
+.con-bolsa .products-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+}
+.con-bolsa .navbar {
+  padding: 16px 4%;
+  flex-wrap: wrap;
+  height: auto;
+}
+.con-bolsa .navbar nav,
+.con-bolsa .nav-actions {
+  gap: 12px;
+}
+.con-bolsa .catalog-controls {
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.drawer-product div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.drawer-product img {
+  flex: none;
+  width: 74px;
+  height: 98px;
+}
+.drawer-items {
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.cantidades {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+}
+.cantidades button:not(:last-child) {
+  background: var(--maryey-soft);
+  width: 30px;
+  height: 30px;
+  text-align: center;
+  border-radius: 9px;
+  font-size: 18px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.reto {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.reto img {
+  background: #f9f2f4;
+  border-radius: 8px;
+}
+.fuerza {
+  color: #694652;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.login-inner {
+  margin-top: 30px;
+}
+.login-inner form {
+  gap: 14px;
+  margin-top: 18px;
+}
+.table-scroll {
+  overflow-x: auto;
+  margin-bottom: 30px;
+}
+.modal,
+.modal-box {
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+@media (max-width: 1050px) {
+  .con-bolsa .hero-section {
+    grid-template-columns: 1fr;
+  }
+  .con-bolsa .navbar nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 900px) {
+  .con-bolsa {
+    margin: 0;
+    padding-bottom: 34dvh;
+  }
+  .con-bolsa .cart-drawer {
+    inset: auto 0 0;
+    width: 100%;
+    height: 34dvh;
+    border-radius: 20px 20px 0 0;
+    border-top: 1px solid #ebd4dc;
+    box-shadow: 0 -6px 22px #29132212;
+  }
+  .drawer-head,
+  .drawer-footer {
+    padding: 6px 14px;
+  }
+  .drawer-head small,
+  .drawer-footer p,
+  .drawer-product small {
+    display: none;
+  }
+  .drawer-head h2 {
+    font-size: 16px;
+    margin: 0;
+  }
+  .drawer-items {
+    padding: 0 14px;
+  }
+  .drawer-product {
+    padding: 6px 0;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .drawer-product img {
+    width: 45px;
+    height: 60px;
+  }
+  .drawer-product div {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .drawer-footer {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .drawer-footer div {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .drawer-footer span {
+    display: none;
+  }
+  .drawer-footer button {
+    width: auto;
+    font-size: 12px;
+    padding: 9px 5px;
+    margin: 0;
+  }
+  .navbar nav {
+    display: flex;
+    order: 3;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .navbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 16px;
+    gap: 12px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .nav-actions {
+    gap: 6px;
+  }
+}
+@media (max-height: 480px) and (max-width: 900px) {
+  .con-bolsa {
+    padding-bottom: 48dvh;
+  }
+  .con-bolsa .cart-drawer {
+    height: 48dvh;
+  }
+}
+.drawer-footer .wide {
+  display: block;
+  width: 100%;
+}
+.drawer-footer .text-link {
+  color: var(--maryey-accent-dark);
+  padding: 7px;
+}
+@media (max-width: 900px) {
+  .drawer-footer .wide {
+    width: auto;
+  }
+}
